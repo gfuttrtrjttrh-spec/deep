@@ -94,11 +94,10 @@ module.exports = async ({
     }
     for (const bloat of [
       "/app/mac-layout.js",
-      "/app/linux.js",
-      "/app/gnome.js",
       "/app/gnome-portal.py",
-      "/app/wayland.js",
       "/app/lab.py",
+      "/app/controls/mac.js",
+      "/app/controls/linux.js",
     ]) {
       if (entries.includes(bloat))
         throw Error("Unexpected non-Windows file in package: " + bloat);

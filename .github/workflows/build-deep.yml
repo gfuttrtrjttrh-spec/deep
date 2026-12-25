@@ -33,6 +33,10 @@ jobs:
           }
       - name: Run core automated tests
         run: node --test test/fast-actions.test.js test/updates.test.js test/wake.test.js test/jiwa.test.js test/jiwa-090.test.js test/control-guard.test.js test/policy.test.js test/secrets.test.js test/hinglish.test.js test/windows-apps.test.js test/browser-tabs.test.js test/browser-voice.test.js
+      - name: Prune unused non-Windows and dev files before packaging
+        shell: bash
+        run: |
+          rm -f app/mac-layout.js app/gnome-portal.py app/lab.py app/controls/mac.js app/controls/linux.js
       - name: Build Deep Windows installer and portable zip
         run: npx electron-builder --win --x64 --publish never
       - name: Prepare release assets and SHA-512 checksums
