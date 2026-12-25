@@ -61,7 +61,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          VERSION=$(node -p "require('../package.json').version")
+          VERSION=$(node -p "require('./package.json').version")
           TAG="${GITHUB_REF_NAME}"
           if [[ "$TAG" != v* ]]; then
             TAG="v${VERSION}"
