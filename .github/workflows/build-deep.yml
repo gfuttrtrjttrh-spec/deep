@@ -1,0 +1,96 @@
+name: Build Deep Windows Release
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Validate PowerShell 5.1 syntax
+        shell: pwsh
+        run: |
+          foreach ($f in @("app/helper.ps1", "app/wake.ps1", "app/dictate.ps1")) {
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path $f), [ref]$null, [ref]$errors) | Out-Null
+            if ($errors.Count -gt 0) {
+              $errors | ForEach-Object { Write-Error "$f : $($_.Message)" }
+              exit 1
+            }
+            Write-Host "PowerShell syntax OK: $f"
+          }
+      - name: Run core automated tests
+        run: node --test test/fast-actions.test.js test/updates.test.js test/wake.test.js test/jiwa.test.js test/jiwa-090.test.js test/control-guard.test.js test/policy.test.js test/secrets.test.js test/hinglish.test.js test/windows-apps.test.js test/browser-tabs.test.js test/browser-voice.test.js
+      - name: Build Deep Windows installer and portable zip
+        run: npx electron-builder --win --x64 --publish never
+      - name: Prepare release assets and SHA-512 checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd dist
+          VERSION=$(node -p "require('../package.json').version")
+          VERSIONED_SETUP="Deep-${VERSION}-win-x64-Setup.exe"
+          VERSIONED_ZIP="Deep-${VERSION}-win-x64.zip"
+          test -s "$VERSIONED_SETUP"
+          test -s "$VERSIONED_ZIP"
+          test -s latest.yml
+          cp "$VERSIONED_SETUP" Deep-Windows-Setup.exe
+          cp "$VERSIONED_ZIP" Deep-Windows-Portable.zip
+          sha512sum "$VERSIONED_SETUP" Deep-Windows-Setup.exe Deep-Windows-Portable.zip latest.yml > SHA512SUMS.txt
+          cat SHA512SUMS.txt
+          ls -lh
+      - name: Publish GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          VERSION=$(node -p "require('../package.json').version")
+          TAG="${GITHUB_REF_NAME}"
+          if [[ "$TAG" != v* ]]; then
+            TAG="v${VERSION}"
+          fi
+          VERSIONED_SETUP="dist/Deep-${VERSION}-win-x64-Setup.exe"
+          NOTES="## Deep ${TAG} (Windows x64)
+
+          - **Persistent Windows Helper (\`app/helper.ps1\` + \`app/voice-helper.js\`)** — eliminates PowerShell cold starts for TTS replies, volume, media keys, and Unicode typing.
+          - **Windows Core Audio API volume** — exact percentages (\`set volume to 40%\`), reliable steps (\`a little\` = ±5%, normal = ±10%, \`a lot\` = ±20%), zero dropped rapid commands.
+          - **Warm async wake & dictation (\`app/wake.ps1\`)** — instant command/dictation switching, pause/resume during TTS with \`stop\` barge-in, single unified Chrome \`--new-tab\` launcher.
+          - **Unified fast-action engine (\`app/fast-actions.js\`)** — instant websites, YouTube/Google search, Win32 Unicode typing, safe edit/delete/undo, media keys, brightness, and system actions across English, Hindi, and Hinglish.
+          - **Settings & diagnostics** — wake-less fast commands toggle, follow-up window (10s/20s/30s), voice reply speed slider, STT mode selector, and one-click diagnostics.
+          - **Clean Deep rebrand & fixed auto-updater** — aligned \`package.json\`, \`app-update.yml\`, and \`app/updates.js\` (\`Deep-\` prefix + SHA-512 manifest check); excluded macOS/Linux/dev bloat from the Windows NSIS installer.
+          - **Safety preserved** — \`app/controls/guard.js\`, \`policy.js\`, \`secrets.js\`, and stripped child environments remain intact."
+
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber \
+              "$VERSIONED_SETUP" \
+              dist/Deep-Windows-Setup.exe \
+              dist/Deep-Windows-Portable.zip \
+              dist/latest.yml \
+              dist/SHA512SUMS.txt
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest --notes "$NOTES"
+          else
+            gh release create "$TAG" \
+              --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" \
+              --title "Deep ${TAG} (Windows)" \
+              --notes "$NOTES" \
+              --latest \
+              "$VERSIONED_SETUP" \
+              dist/Deep-Windows-Setup.exe \
+              dist/Deep-Windows-Portable.zip \
+              dist/latest.yml \
+              dist/SHA512SUMS.txt
+          fi

@@ -1,0 +1,30 @@
+{
+  "app/i18n.js": [
+    "_bootstrap/app__i18n.js.part00.b64"
+  ],
+  "app/main.js": [
+    "_bootstrap/app__main.js.part00.b64"
+  ],
+  "assets/icon.png": [
+    "_bootstrap/assets__icon.png.part00.b64",
+    "_bootstrap/assets__icon.png.part01.b64",
+    "_bootstrap/assets__icon.png.part02.b64",
+    "_bootstrap/assets__icon.png.part03.b64",
+    "_bootstrap/assets__icon.png.part04.b64",
+    "_bootstrap/assets__icon.png.part05.b64",
+    "_bootstrap/assets__icon.png.part06.b64",
+    "_bootstrap/assets__icon.png.part07.b64",
+    "_bootstrap/assets__icon.png.part08.b64",
+    "_bootstrap/assets__icon.png.part09.b64",
+    "_bootstrap/assets__icon.png.part10.b64",
+    "_bootstrap/assets__icon.png.part11.b64",
+    "_bootstrap/assets__icon.png.part12.b64",
+    "_bootstrap/assets__icon.png.part13.b64",
+    "_bootstrap/assets__icon.png.part14.b64",
+    "_bootstrap/assets__icon.png.part15.b64",
+    "_bootstrap/assets__icon.png.part16.b64"
+  ],
+  "package-lock.json": [
+    "_bootstrap/package-lock.json.part00.b64"
+  ]
+}

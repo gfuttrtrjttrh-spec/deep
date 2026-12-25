@@ -1,0 +1,294 @@
+{
+ "wake": [
+  "hey deep",
+  "hey deap",
+  "hey dip",
+  "hey deepe",
+  "hi deep",
+  "hi deap",
+  "hello deep",
+  "hello deap",
+  "okay deep",
+  "ok deep"
+ ],
+ "commands": {
+  "open youtube": [
+   "open youtube",
+   "youtube kholo",
+   "youtube khol do",
+   "launch youtube",
+   "start youtube"
+  ],
+  "open google": [
+   "open google",
+   "google kholo"
+  ],
+  "open github": [
+   "open github",
+   "github kholo"
+  ],
+  "open instagram": [
+   "open instagram",
+   "instagram kholo"
+  ],
+  "open reddit": [
+   "open reddit",
+   "reddit kholo"
+  ],
+  "open whatsapp web": [
+   "open whatsapp web",
+   "open whatsapp",
+   "whatsapp kholo"
+  ],
+  "youtube search": [
+   "youtube search",
+   "search youtube",
+   "search on youtube",
+   "youtube search karo",
+   "youtube search kar do"
+  ],
+  "google search": [
+   "google search",
+   "search google",
+   "search on google",
+   "google search karo"
+  ],
+  "search": [
+   "search"
+  ],
+  "dictate": [
+   "dictate",
+   "type text",
+   "write text"
+  ],
+  "open notepad": [
+   "open notepad",
+   "notepad kholo"
+  ],
+  "open calculator": [
+   "open calculator",
+   "calculator kholo",
+   "calculator khol do"
+  ],
+  "open chrome": [
+   "open chrome",
+   "chrome kholo"
+  ],
+  "open vs code": [
+   "open vs code",
+   "open vscode",
+   "vs code kholo"
+  ],
+  "open terminal": [
+   "open terminal",
+   "terminal kholo"
+  ],
+  "open downloads": [
+   "open downloads",
+   "downloads kholo"
+  ],
+  "take screenshot": [
+   "take screenshot",
+   "screenshot lo"
+  ],
+  "lock screen": [
+   "lock screen"
+  ],
+  "volume up": [
+   "volume up",
+   "increase volume",
+   "increase the volume",
+   "raise volume",
+   "raise the volume",
+   "turn up the volume",
+   "turn volume up",
+   "make it louder",
+   "awaaz badhao",
+   "awaz badhao",
+   "volume badhao",
+   "sound badhao"
+  ],
+  "volume up a little": [
+   "volume up a little",
+   "increase volume a little",
+   "increase the volume a little",
+   "raise volume a little",
+   "raise the volume a bit",
+   "volume thoda badhao",
+   "awaaz thoda badhao",
+   "thoda badhao"
+  ],
+  "volume up a lot": [
+   "volume up a lot",
+   "increase volume a lot",
+   "raise volume a lot",
+   "volume zyada badhao"
+  ],
+  "volume down": [
+   "volume down",
+   "decrease volume",
+   "decrease the volume",
+   "lower volume",
+   "lower the volume",
+   "turn down the volume",
+   "turn volume down",
+   "reduce volume",
+   "reduce the volume",
+   "make it quieter",
+   "awaaz kam karo",
+   "awaz kam karo",
+   "volume kam karo",
+   "sound kam karo"
+  ],
+  "volume down a little": [
+   "volume down a little",
+   "decrease volume a little",
+   "lower volume a little",
+   "lower the volume a bit",
+   "volume thoda kam karo",
+   "awaaz thoda kam karo",
+   "thoda kam karo"
+  ],
+  "volume down a lot": [
+   "volume down a lot",
+   "decrease volume a lot",
+   "lower volume a lot",
+   "volume zyada kam karo"
+  ],
+  "full volume": [
+   "full volume",
+   "max volume"
+  ],
+  "mute": [
+   "mute",
+   "mute volume",
+   "mute the volume",
+   "mute sound",
+   "toggle mute",
+   "awaaz band karo",
+   "awaz band karo"
+  ],
+  "unmute": [
+   "unmute",
+   "unmute volume",
+   "unmute the volume",
+   "awaaz chalu karo"
+  ],
+  "pause": [
+   "pause",
+   "pause video",
+   "pause music",
+   "video roko",
+   "gaana roko"
+  ],
+  "resume": [
+   "resume",
+   "play music",
+   "play video",
+   "resume video",
+   "resume music",
+   "play pause",
+   "video chalao"
+  ],
+  "next song": [
+   "next song",
+   "next track",
+   "next video",
+   "agla gaana"
+  ],
+  "previous song": [
+   "previous song",
+   "previous track",
+   "previous video",
+   "pichla gaana"
+  ],
+  "undo": [
+   "undo",
+   "wapas lao"
+  ],
+  "delete last word": [
+   "delete last word",
+   "remove last word",
+   "erase last word"
+  ],
+  "remove this": [
+   "remove this",
+   "delete this",
+   "delete that",
+   "erase",
+   "backspace",
+   "isko hatao",
+   "ye delete karo",
+   "mitao"
+  ],
+  "new tab": [
+   "new tab",
+   "naya tab"
+  ],
+  "close tab": [
+   "close tab"
+  ],
+  "reopen tab": [
+   "reopen tab"
+  ],
+  "next tab": [
+   "next tab",
+   "agla tab"
+  ],
+  "previous tab": [
+   "previous tab",
+   "pichla tab"
+  ],
+  "refresh": [
+   "refresh"
+  ],
+  "go back": [
+   "go back"
+  ],
+  "switch window": [
+   "switch window"
+  ],
+  "minimize all": [
+   "minimize all",
+   "show desktop"
+  ],
+  "scroll down": [
+   "scroll down",
+   "neeche karo",
+   "neeche scroll karo"
+  ],
+  "scroll up": [
+   "scroll up",
+   "upar karo",
+   "upar scroll karo"
+  ],
+  "brightness up": [
+   "brightness up",
+   "increase brightness"
+  ],
+  "brightness down": [
+   "brightness down",
+   "decrease brightness"
+  ],
+  "show numbers": [
+   "show numbers",
+   "numbers dikhao"
+  ],
+  "help": [
+   "what can you do",
+   "help",
+   "tum kya kar sakte ho"
+  ],
+  "sleep": [
+   "go to sleep",
+   "sleep mode"
+  ],
+  "stop": [
+   "stop",
+   "stop listening",
+   "cancel",
+   "ruko",
+   "bas"
+  ]
+ }
+}
